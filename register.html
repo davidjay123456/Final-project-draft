@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don Gallo - Register</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">Don Gallo Apartment</div>
+        
+    <div class="form-header">
+        <h1>Create Account</h1>
+        <p>Become a tenant of Don Gallo Apartment.</p>
+    </div>
+
+    <div class="success-message" id="successMessage"></div>
+
+    <form id="registerForm">
+
+    <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" required>
+            <div class="error-message">Full name is required</div>
+    </div>
+
+    <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required>
+            <div class="error-message">Please enter a valid email address</div>
+    </div>
+
+    <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" required>
+            <div class="error-message">Phone number is required</div>
+    </div>
+
+    <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" required>
+            <div class="error-message">Password must be at least 6 characters long</div>
+    </div>
+
+    <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" required>
+        <div class="error-message">Passwords do not match</div>
+    </div>
+
+    <button type="submit" class="btn">Create Account</button>
+    </form>
+
+    <div class="form-switch">
+        <p>Already have an account?</p>
+        <a href="login.html">Sign In</a>
+    </div>
+</div>
+
+<script>
+        
+function validateEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function validatePhone(phone) {
+    return /^[\+]?[1-9][\d]{0,15}$/.test(phone.replace(/\s/g, ''));
+}
+
+
+function showError(fieldId, show = true) {
+    const field = document.getElementById(fieldId);
+    field.parentElement.classList.toggle('error', show);
+}
+
+
+function showSuccess(message) {
+    const successDiv = document.getElementById('successMessage');
+    successDiv.textContent = message;
+    successDiv.style.display = 'block';
+    setTimeout(() => successDiv.style.display = 'none', 5000);
+}
+
+
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    
+const data = {
+    fullName: document.getElementById('fullName').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    password: document.getElementById('password').value.trim(),
+    confirmPassword: document.getElementById('confirmPassword').value.trim()
+};
+    
+let isValid = true;
+    
+const validations = [
+    [!data.fullName || data.fullName.length < 2, 'fullName'],
+    [!data.email || !validateEmail(data.email), 'email'],
+    [!data.phone || !validatePhone(data.phone), 'phone'],
+    [!data.password || data.password.length < 6, 'password'],
+    [data.password !== data.confirmPassword, 'confirmPassword']
+    ];
+    
+validations.forEach(([hasError, fieldId]) => {
+    showError(fieldId, hasError);
+    if (hasError) isValid = false;
+});
+    
+if (isValid) {
+    console.log('Registration:', data);
+    showSuccess('Account created successfully!');
+    setTimeout(() => {
+    alert('Registration successful! Redirecting...');
+    window.location.href = 'login.html';
+    }, 2000);
+}
+});
+
+['password', 'confirmPassword'].forEach(id => {
+    document.getElementById(id).addEventListener('input', function() {
+    const pwd = document.getElementById('password').value;
+    const confirmPwd = document.getElementById('confirmPassword').value;
+        
+    if (confirmPwd) {
+    showError('confirmPassword', pwd !== confirmPwd);
+        }
+    });
+});
+    </script>
+</body>
+</html>
